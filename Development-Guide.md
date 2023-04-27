@@ -1,7 +1,7 @@
 ## Code Structure
 The codebase for the Minesweeper game is organized into several modules and files that handle different aspects of the game logic, user interface, and data management. The main modules and their responsibilities are as follows:
 
-### 1. Store (./store.ts)
+### 1. Store (./store.ts - TypeScript file)
 Global state management entity. Here's its shape and initial data:
 ```
 {
@@ -12,7 +12,8 @@ Global state management entity. Here's its shape and initial data:
     flags: 0,
     isWinner: false,
     isLoser: false,
-    didLose: false
+    didLose: false,
+    initTime?: string;
   }
 }
 ```
@@ -24,6 +25,7 @@ The whole global state is inside the property _board_, because it simplified the
 * isWinner: Boolean determining the winning status. 
 * isLoser: Boolean determining the losing status. When the user clicks on a mine, this is set to __true__ and a modal shows up in the screen. If the user clicks on __Keep playing__, goes back to false.
 * didLose: Boolean set to true when the user loses for the first time. Helps controlling the timer and record saving. 
+* initTime: String containing the game session start time in ISO format. Useful for calculating the duration of the session.
 
 ### 2. Util functions (./src/utils)
 The most important of them are:
@@ -35,7 +37,7 @@ function createBoard(board_size?: number, mines?: number): Board
 ```
 const revealNeighbors: ([y, x]: Coordinates, board: Board, game: Board, visited?: Set<string>) => (string | number)[][]
 ```
-* countCoincidences: Takes two arguments, a matrix and a target (number or string), and returns a the number of coincidences. It uses reduce, the array method, with a starting value of 0. It's time complexity is o(n^2) and, because it's executed with every left click over a tile for calculating the winning, an alternative less time consuming would be better.  
+* countCoincidences: Takes two arguments, a matrix and a target (number or string), and returns the number of coincidences. It uses reduce, the array method, with a starting value of 0. It's time complexity is o(n^2) due to the nested loop used by the reduce method. Because it's executed with every left click over a tile for calculating the winning, an alternative less time consuming would be better.  
 ```
 const countCoincidences: (matrix: Board, target: number | string) => number
 ```
@@ -46,17 +48,17 @@ const countCoincidences: (matrix: Board, target: number | string) => number
 
 ### 3. Board Slice (./src/features/board/boardSlice.ts)
 According to the Redux Toolkit structure, here's centralized the definition of the reducers, initial state, and actions. Dispatching the actions through the reducer is the only method of updating the global state. Here are the app's actions:
-- createGame
-- revealTile
-- updateGame
-- loseGame
-- addFlag
-- removeFlag
-- resetGame
-- keepPlaying
+- createGame: Updates the game state with a 2D matrix, the board state with another 2D matrix and the initTime.
+- revealTile: Updates the game state.
+- updateGame: Updates the game state and evaluates if the game was winned. 
+- loseGame: Updates the isWinner, isLoser and didLose states.
+- addFlag: Updates the game and flags states.
+- removeFlag: Updates the game and flags states.
+- resetGame: Updates the whole state to the initial one. 
+- keepPlaying: Updates the isLoser state.
 
 ### 4. Components (./src/components/)
-All of them are function components and, by using react-redux hooks, they consume and update the global store. Some of them, still have inline styles, but they will be removed soon. 
+All of them are function components and, by using react-redux hooks, they consume and update the global store. Some of them, still have inline styles, but they will be removed soon for improving maintainability and modularity.
 
 ## UML Class diagram
 ![Minesweeper class diagram](https://user-images.githubusercontent.com/47955341/234934415-0ba9084f-f0ae-4689-af3d-6426fdc30729.png)
