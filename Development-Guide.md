@@ -59,4 +59,6 @@ According to the Redux Toolkit structure, here's centralized the definition of t
 All of them are function components and, by using react-redux hooks, they consume and update the global store. Some of them, still have inline styles, but they will be removed soon. 
 
 ## UML Class diagram
-Coming up... 
+![Minesweeper class diagram](https://user-images.githubusercontent.com/47955341/234934415-0ba9084f-f0ae-4689-af3d-6426fdc30729.png)
+
+Because the dominant paradigm in React apps is not OOP, this illustration might be just a oversimplification. Still, I found it useful to explain what's going on behind the game.
