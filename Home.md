@@ -26,4 +26,4 @@ The Minesweeper project is structured as follows:
 - public/: The public directory containing the index.html file and other static assets.
 - build/: The directory containing the production-ready static files.
 
-For more information on the project structure and development details, please see the [Development Guide](www.google.com).
+For more information on the project structure and development details, please see the [Development Guide](Development-Guide).
